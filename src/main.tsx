@@ -1,4 +1,5 @@
 import { hydrate, render } from "preact";
+import { renderToString } from "preact-render-to-string";
 import { dataset } from "./data/index.ts";
 import { App } from "./ui/App.tsx";
 import { allPaths, headFor, routeOf } from "./ui/routes.ts";
@@ -19,7 +20,6 @@ if (typeof window !== "undefined") {
 
 /** Called at build time by @preact/preset-vite to write static HTML for every page. */
 export async function prerender({ url }: { url: string }) {
-  const { renderToString } = await import("preact-render-to-string");
   const years = [...dataset.elections.keys()];
   const route = routeOf(url, years);
   const head = headFor(route, dataset);
